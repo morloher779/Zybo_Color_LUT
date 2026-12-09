@@ -20,28 +20,23 @@ Echtzeitfähige HDMI-Videopipeline (1080p50 @ 148,5 MHz) auf einem Digilent Zybo
 └── docs/                                # LaTeX-Dokumentation & PDF
 
 ```
-Voraussetzungen & Projekt-Wiederherstellung
-Toolchain: Xilinx Vivado & Vitis 2020.2
-Abhängigkeiten: Digilent vivado-library (dvi2rgb, rgb2dvi) und Zybo Z7-20 Board-Files.
-Wichtig – EDID-Patch: Vor der Synthese in vivado-library/ip/dvi2rgb/src/dgl_1080p_cea.data Zeile 127 auf 00000000 und Zeile 128 auf 11011111 setzen, damit Kameras reines 8-Bit RGB (DVI) statt YCbCr ausgeben. Bei Änderungen ggf. OOC-Run design_1_dvi2rgb_0_0_synth_1 zurücksetzen.
-Schnellstart
-Neues Vivado-Projekt für das Zybo Z7-20 anlegen, vivado-library als IP-Repo einbinden und video_passthrough.vhd sowie .xdc hinzufügen.
-In der Vivado Tcl-Konsole source srcs/bd/design_1.tcl ausführen, HDL-Wrapper erstellen, Bitstream generieren und .xsa (inkl. Bitstream) exportieren.
-In Vitis ein Platform Project aus der .xsa und ein Empty Application (C) Projekt mit sw/src/main.c anlegen.
-Hardware-Setup: Zybo per 5V-Netzteil (JP6 = WALL) betreiben, SW0 = 0 stellen (für Software-Steuerung), erst Bitstream flashen und danach HDMI-Quelle (1080p50, 8-Bit) einschalten.
-UART-Steuerung (115200 Baud, 8N1)
-Taste
-Funktion
-+ / -
-Belichtung (Exposure / Gain) ±5 %
-S / s
-Sättigung ±10 %
-w / k
-Weißabgleich (wärmer / kälter)
-B / b
-Helligkeit / Lift (RGB-Offset) ±5
-g / l
-Grading / V-Log-LUT Ein/Aus (SW0 überschreibt g)
-1–4, 0
-Presets: Rec.709, S/W, Cinematic Warm, Sepia, Reset
+## Voraussetzungen & Projekt-Wiederherstellung
+* **Toolchain:** Xilinx Vivado & Vitis 2020.2
+* **Abhängigkeiten:** Digilent vivado-library (dvi2rgb, rgb2dvi) und Zybo Z7-20 Board-Files.
+* **Wichtig – EDID-Patch:** Vor der Synthese in vivado-library/ip/dvi2rgb/src/dgl_1080p_cea.data Zeile 127 auf 00000000 und Zeile 128 auf 11011111 setzen, damit Kameras reines 8-Bit RGB (DVI) statt YCbCr ausgeben. Bei Änderungen ggf. OOC-Run design_1_dvi2rgb_0_0_synth_1 zurücksetzen.
+
+## Schnellstart
+1. Neues Vivado-Projekt für das Zybo Z7-20 anlegen, vivado-library als IP-Repo einbinden und video_passthrough.vhd sowie .xdc hinzufügen.
+2. In der Vivado Tcl-Konsole source srcs/bd/design_1.tcl ausführen, HDL-Wrapper erstellen, Bitstream generieren und .xsa (inkl. Bitstream) exportieren.
+3. In Vitis ein Platform Project aus der .xsa und ein Empty Application (C) Projekt mit sw/src/main.c anlegen.
+4. Hardware-Setup: Zybo per 5V-Netzteil (JP6 = WALL) betreiben, SW0 = 0 stellen (für Software-Steuerung), erst Bitstream flashen und danach HDMI-Quelle (1080p50, 8-Bit) einschalten.
+## UART-Steuerung (115200 Baud, 8N1)
+| Taste | Funktion |
+| --- | --- |
+| + / - | Belichtung (Exposure / Gain) ±5 % 
+| S / s | Sättigung ±10 %
+| w / k | Weißabgleich (wärmer / kälter)
+| B / b | Helligkeit / Lift (RGB-Offset) ±5
+| g / l | Grading / V-Log-LUT Ein/Aus (SW0 überschreibt g)
+| 1–4, 0 | Presets: Rec.709, S/W, Cinematic Warm, Sepia, Reset
 
